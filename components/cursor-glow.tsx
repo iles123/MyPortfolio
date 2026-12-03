@@ -25,7 +25,7 @@ export default function CursorGlow() {
     <motion.div
       aria-hidden
       style={{ left: sx, top: sy }}
-      className="pointer-events-none fixed z-0 hidden size-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-[90px] md:block"
+      className="pointer-events-none fixed z-0 hidden size-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-[90px] md:block print:hidden"
     >
       <div className="size-full rounded-full bg-accent/20" />
     </motion.div>

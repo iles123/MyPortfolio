@@ -21,14 +21,14 @@ export default function Works() {
     <section id="work" className="relative py-20 md:py-28">
       <div className="edge">
         <SectionHeading
-          index="01"
+          index="02"
           eyebrow="Selected work"
           title={
             <>
               Products, systems &amp; <span className="font-display italic text-accent">stories</span>.
             </>
           }
-          description="Eleven builds across fintech, commerce, real estate, gaming, mobility, media, and education — designed and engineered end to end."
+          description="Eleven projects across fintech, commerce, real estate, gaming, mobility, media, education, and design systems — designed and, where in scope, engineered end to end."
         />
 
         <Reveal>

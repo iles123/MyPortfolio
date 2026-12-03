@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* ---------- Semantic theme tokens ---------- */
 :root,
 [data-theme="dark"] {
@@ -185,6 +187,59 @@ body {
   }
 }
 
+/* ---------- Sticky notes ---------- */
+.sticky-note {
+  position: relative;
+  border-radius: 3px;
+  padding: 0.72rem 0.7rem 0.95rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #1c1b17;
+  box-shadow:
+    0 14px 24px -16px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 44px;
+  height: 12px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.sticky-note::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.4), transparent 55%);
+  pointer-events: none;
+}
+
+.note-yellow {
+  background: linear-gradient(160deg, #f8e58f, #f1d464);
+}
+.note-pink {
+  background: linear-gradient(160deg, #f7c2ce, #f0a9bb);
+}
+.note-blue {
+  background: linear-gradient(160deg, #b7dcf7, #9dcdf2);
+}
+.note-green {
+  background: linear-gradient(160deg, #c9e8b4, #b4e09b);
+}
+.note-orange {
+  background: linear-gradient(160deg, #f8ca97, #f3b97e);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -193,5 +248,18 @@ body {
   .marquee-track-slow,
   .animate-float {
     animation: none;
+  }
+}
+
+@media print {
+  .grain::before {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    background: #fff;
+    color: #111;
   }
 }

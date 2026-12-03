@@ -35,7 +35,7 @@ export const profile = {
   name: "Oladejo Emmanuel Tamilore",
   shortName: "Tamilore",
   initials: "OT",
-  roles: ["Product Designer", "Full-Stack Engineer", "Brand & Motion"],
+  roles: ["Design Engineer", "Software Engineer", "Brand & Motion"],
   tagline:
     "I design and build digital products where the interface, the system, and the story move as one.",
   location: "Lagos, Nigeria",
@@ -43,8 +43,10 @@ export const profile = {
   email: "dejotammy@gmail.com",
   github: "https://github.com/iles123",
   githubHandle: "iles123",
+  cv: "/cv/Emmanuel_Oladejo_Software_Engineer_CV.pdf",
+  cvPage: "/cv",
   bio: [
-    "I am a product designer and full-stack engineer working across fintech, commerce, gaming, and real estate. My practice sits between the screen and the server: interface systems that feel inevitable, and the architecture that keeps them honest at scale.",
+    "I am a software engineer by training and a design engineer in practice — working across fintech, commerce, gaming, and real estate. My practice sits between the screen and the server: interface systems that feel inevitable, and the architecture that keeps them honest at scale.",
     "I move from research and brand, through high-fidelity interface design and motion, into production code — React, Next.js, React Native, Python, FastAPI, realtime systems, and data. I care about the moment a product stops being a mockup and starts behaving.",
   ],
   principles: [
@@ -71,6 +73,24 @@ export const profile = {
     "Realtime & 3D (WebGL, WebSockets)",
     "Design-to-code handoff",
   ],
+  toolkit: [
+    {
+      group: "Design",
+      items: ["Figma", "FigJam", "Design systems", "System Architecture and Thinking", "Prototyping"],
+    },
+    {
+      group: "Engineering",
+      items: ["Next.js", "React", "TypeScript", "Python", "FastAPI"],
+    },
+    {
+      group: "Data",
+      items: ["SQL databases", "SQLite", "Supabase", "SQLAlchemy"],
+    },
+    {
+      group: "Motion",
+      items: ["Framer Motion", "React Three Fiber", "Video"],
+    },
+  ],
 };
 
 export const categories = [
@@ -84,6 +104,7 @@ export const categories = [
   "EdTech",
   "AgTech",
   "Brand & Motion",
+  "Design System",
   "Food",
 ];
 
@@ -94,28 +115,28 @@ export const projects: Project[] = [
     title: "Spade",
     subtitle: "A core banking control room",
     category: "Fintech",
-    year: "2025",
+    year: "2026",
     featured: true,
     accent: "#a78bfa",
     summary:
       "A next-generation core banking interface for accounts, transfers, ledgers, and operator oversight — designed to make money movement legible and auditable.",
     body: [
       "Spade is a banking operations product built around a simple idea: money should never move invisibly. Customers see clean balances and statements; operators see the same truth through ledgers, limits, and audit trails.",
-      "I led the product design and interface system — from the brand mark and dark/light themes, through onboarding, transfers, and statement generation, into a Next.js front end wired to a Python banking service.",
+      "I owned the UI/UX design and built the front end in Next.js — the dark and light interface system, onboarding, transfers, and statement views — working against a Python banking service built by the backend team.",
       "The result is a calm, high-trust interface for a domain that is usually loud: dense data, careful permissions, and zero ambiguity about what happened and when.",
     ],
-    role: "Product design, brand system, front-end engineering",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind", "Python", "FastAPI", "SQL"],
+    role: "UI/UX design, frontend (Next.js)",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind"],
     highlights: [
-      "Role-aware dashboard for customers and operators",
-      "Ledger-first transaction views with statement export",
-      "Brand system spanning mobile-era marks and dark UI",
-      "Permissioned actions and an auditable change trail",
+      "Role-aware dashboard UI for customers and operators",
+      "Ledger-first transaction views with statement export UI",
+      "Dark and light themes built from one token system",
+      "Permissioned action states and audit trail views",
     ],
     metrics: [
       { value: "2", label: "themes, one token system" },
-      { value: "1", label: "source of ledger truth" },
-      { value: "PDF", label: "statements on demand" },
+      { value: "1", label: "ledger view for every role" },
+      { value: "PDF", label: "statement views on demand" },
     ],
     notes: [
       {
@@ -126,8 +147,12 @@ export const projects: Project[] = [
         title: "Abstracted for privacy",
         body: "The architecture shown here is a simplified, layer-level model. Internal scoring, settlement logic, and partner integrations are intentionally omitted.",
       },
+      {
+        title: "Scope",
+        body: "I designed the UI/UX and built the front end in Next.js. The banking service, settlement logic, and data layer were handled by the backend team and are shown here only as integration context.",
+      },
     ],
-    links: [{ label: "Brand case on GitHub", href: "https://github.com/iles123" }],
+    links: [{ label: "Project on GitHub", href: "https://github.com/iles123" }],
     media: [
       { src: "/media/spade/dark.png", alt: "Spade dark brand lockup", span: "wide" },
       { src: "/media/spade/light-1.png", alt: "Spade light theme exploration" },
@@ -137,15 +162,15 @@ export const projects: Project[] = [
     ],
     architecture: [
       { layer: "Experience", nodes: ["Customer app", "Operator console", "Statement export"] },
-      { layer: "Client logic", nodes: ["Session & role guard", "Typed API client", "Optimistic ledgers"] },
-      { layer: "Services", nodes: ["Auth service", "Accounts", "Transfers", "Statements"] },
-      { layer: "Data", nodes: ["Transactional DB", "Audit log", "Object storage"] },
+      { layer: "Front end", nodes: ["Next.js routes", "Role-aware UI", "Typed API client"] },
+      { layer: "Integration", nodes: ["Auth session", "Transfers API", "Statements API"] },
+      { layer: "Service context", nodes: ["Banking service (backend team)", "Ledger", "Audit log"] },
     ],
     dataflow: [
-      "A role-aware session is established once and scoped to the workspace.",
-      "Transfers are validated, authorised, and written against a single ledger.",
-      "Every mutation appends an audit record readable by operators.",
-      "Statements are generated from the canonical ledger, never from cached balances.",
+      "The front end establishes a role-aware session and scopes the workspace per user.",
+      "Transfer requests are validated in the UI, submitted to the banking service, and reflected in ledger views.",
+      "Mutation responses include audit references surfaced in operator views.",
+      "Statement views request the canonical ledger rather than cached balances.",
     ],
     sitemap: [
       { group: "Public", pages: ["Landing", "Sign in", "Create account"] },
@@ -162,26 +187,26 @@ export const projects: Project[] = [
     year: "2025",
     featured: true,
     accent: "#c8ff4d",
-    cover: "/media/kijoni/01.png",
+    cover: "/media/kijoni/05.png",
     summary:
       "A property marketplace and agent workspace that makes listing, discovery, and the decision to move feel considered rather than transactional.",
     body: [
-      "Kijoni is a real estate platform built around the emotional weight of moving. The brand, the listing experience, and the agent tooling were designed together so that discovery feels curated and the handoff to an agent feels human.",
-      "I worked across identity, UI, and the front end — building a responsive listing system, saved searches, agent dashboards, and an analytics layer, with a Python API and realtime updates for enquiries.",
+      "Kijoni is a real estate platform built around the emotional weight of moving. The listing experience and agent tooling were designed together so that discovery feels curated and the handoff to an agent feels human.",
+      "I owned the UI/UX design and built the front end in React.js — a responsive listing system, saved searches, agent dashboards, and analytics views — integrating with the platform's Python API and realtime enquiry updates.",
       "The visual language borrows from editorial real-estate print: generous type, warm neutrals, and photography that leads. The interface stays out of the way of the home.",
     ],
-    role: "Brand, product design, front-end engineering",
-    stack: ["React", "Vite", "TypeScript", "MUI", "Framer Motion", "Python", "SignalR"],
+    role: "UI/UX design, frontend (React.js)",
+    stack: ["React.js", "Vite", "TypeScript", "MUI", "Framer Motion"],
     highlights: [
-      "Editorial listing system with saved search and compare",
-      "Agent workspace for enquiries, listings, and performance",
-      "Realtime enquiry updates over SignalR",
-      "Campaign-ready brand and social system",
+      "Editorial listing UI with saved search and compare",
+      "Agent workspace UI for enquiries, listings, and performance",
+      "Realtime enquiry updates in the frontend",
+      "Responsive, accessible layout system",
     ],
     metrics: [
-      { value: "3", label: "campaign directions" },
+      { value: "3", label: "core user journeys" },
       { value: "Live", label: "enquiry updates" },
-      { value: "1", label: "brand across web + social" },
+      { value: "1", label: "responsive UI system" },
     ],
     notes: [
       {
@@ -190,12 +215,16 @@ export const projects: Project[] = [
       },
       {
         title: "Agent and seeker share a spine",
-        body: "Both sides read from the same listing model, so an edit by an agent is instantly and correctly reflected in discovery.",
+        body: "Both sides use the same listing language, so an edit by an agent is reflected consistently in discovery.",
+      },
+      {
+        title: "Scope",
+        body: "I designed the UI/UX and built the front end in React.js. The Python API, realtime service, and data layer were handled by the backend team and appear here as integration context.",
       },
     ],
     links: [{ label: "Explore on GitHub", href: "https://github.com/iles123" }],
     media: [
-      { src: "/media/kijoni/01.png", alt: "Kijoni property hero", span: "wide" },
+      { src: "/media/kijoni/05.png", alt: "Kijoni property hero", span: "wide" },
       { src: "/media/kijoni/02.png", alt: "Kijoni listing detail", span: "tall" },
       { src: "/media/kijoni/03.png", alt: "Kijoni search experience", span: "tall" },
       { src: "/media/kijoni/04.png", alt: "Kijoni agent dashboard" },
@@ -203,16 +232,16 @@ export const projects: Project[] = [
       { src: "/media/social/kijoni-01.png", alt: "Kijoni social campaign" },
     ],
     architecture: [
-      { layer: "Experience", nodes: ["Seeker web", "Agent workspace", "Social system"] },
-      { layer: "Client logic", nodes: ["Search & filters", "Saved state", "Realtime channel"] },
-      { layer: "Services", nodes: ["Listings", "Enquiries", "Agents", "Media"] },
-      { layer: "Data", nodes: ["Relational DB", "Search index", "Media storage"] },
+      { layer: "Experience", nodes: ["Seeker web", "Agent workspace", "Responsive layouts"] },
+      { layer: "Front end", nodes: ["React.js UI", "Search & filters", "Saved state"] },
+      { layer: "Integration", nodes: ["Listings API", "Enquiries API", "Realtime channel"] },
+      { layer: "Service context", nodes: ["Python API (backend team)", "Listings", "Media"] },
     ],
     dataflow: [
-      "Agents publish listings into a shared property model.",
-      "Seekers query and filter a search index, not the raw database.",
-      "Enquiries open a realtime channel between seeker and agent.",
-      "Media is served from object storage with responsive derivatives.",
+      "Agents publish listings through the front-end workspace into the shared property model.",
+      "Seekers query and filter through the UI, with results shaped by the search API.",
+      "Enquiries open a realtime channel surfaced in the frontend.",
+      "Media is requested from the API and rendered responsively.",
     ],
     sitemap: [
       { group: "Public", pages: ["Home", "Buy", "Rent", "Listing", "Agents"] },
@@ -237,7 +266,7 @@ export const projects: Project[] = [
       "I designed the game HUD, lobby, and round flow, and built the front end with React Three Fiber, Rapier physics, and Zustand, plus a FastAPI WebSocket backend for room state and phase transitions.",
       "The interface targets landscape mobile first: a tactical HUD, drag-to-aim look pad, and clear phase timers, with peer voice over a WebRTC mesh.",
     ],
-    role: "Product design, gameplay UX, front-end + realtime engineering",
+    role: "Design engineering, gameplay UX, realtime front-end",
     stack: ["React", "Three.js", "R3F", "Rapier", "Zustand", "FastAPI", "WebSockets", "WebRTC"],
     highlights: [
       "Lobby, matchmaking, and password-protected rooms",
@@ -304,7 +333,7 @@ export const projects: Project[] = [
       "I designed and built the full product: role-based onboarding, measurement capture, media-rich listings, orders, and a subscription and boost model for sellers — a Next.js front end with a FastAPI backend and JWT auth.",
       "The commerce model is deliberately fair: sellers subscribe for tools and credits, and a modest fee applies only when something sells.",
     ],
-    role: "Product design, full-stack engineering",
+    role: "Design engineering, full-stack",
     stack: ["Next.js", "React", "TypeScript", "Tailwind", "FastAPI", "SQLAlchemy", "JWT"],
     highlights: [
       "Reusable 14-point fit profile",
@@ -363,7 +392,7 @@ export const projects: Project[] = [
       "I worked across the rider and driver interfaces, the map experience, and the API contract, using MapLibre for mapping and a FastAPI backend with OTP auth, email/SMS hooks, and an admin oversight layer.",
       "The hard part is not the map — it is trust. OTP identity, ticket integrity, and clear escalation paths are designed into the flow from the start.",
     ],
-    role: "Product design, front-end, API design",
+    role: "Design engineering, API design",
     stack: ["Next.js", "React", "MapLibre GL", "QR", "FastAPI", "SQLAlchemy", "OTP"],
     highlights: [
       "OTP authentication over email and SMS",
@@ -423,7 +452,7 @@ export const projects: Project[] = [
       "I designed the interface and built the front end with React, Vite, and Framer Motion, backed by a learning-management API — focusing on a cinematic browsing rhythm and a clear path from watching to learning.",
       "The brand leans into contrast and motion: deep reds, full-bleed stills, and transitions that feel like cuts rather than page loads.",
     ],
-    role: "Product design, brand direction, front-end",
+    role: "Design engineering, brand direction",
     stack: ["React", "Vite", "TypeScript", "Framer Motion", "React Router", "Python API"],
     highlights: [
       "Cinematic catalogue and watchlist flows",
@@ -482,7 +511,7 @@ export const projects: Project[] = [
       "I built the brand around heat and motion: a flame mark, saturated spice tones, and photography that feels immediate, then carried that language into a fast ordering flow.",
       "The result is a system that works as well on a van as it does on a phone screen — consistent, appetising, and unmistakably Spicy.",
     ],
-    role: "Brand identity, packaging, product design, front-end",
+    role: "Brand identity, packaging, design engineering",
     stack: ["React", "Next.js", "Vite", "TypeScript", "Tailwind", "Motion"],
     highlights: [
       "Identity, packaging, and delivery van system",
@@ -547,7 +576,7 @@ export const projects: Project[] = [
       "I designed the product model and built the interface with Next.js — prioritising clarity over hype: transparent terms, honest risk language, and a portfolio view that shows where capital actually sits.",
       "Agriculture is seasonal and uncertain; the interface has to be calm about both.",
     ],
-    role: "Product design, front-end engineering",
+    role: "Design engineering",
     stack: ["Next.js", "React", "TypeScript", "Tailwind"],
     highlights: [
       "Vetted opportunity listings with terms",
@@ -600,7 +629,7 @@ export const projects: Project[] = [
       "I worked on the interface system and front end — an MUI and Radix foundation, realtime streaming responses, and an Excalidraw-powered canvas that turns a study session into something closer to a desk.",
       "The design goal was focus: fewer distractions, clearer progress, and tools that feel like part of the page rather than apps bolted on.",
     ],
-    role: "Product design, front-end engineering",
+    role: "Design engineering",
     stack: ["Next.js", "React", "TypeScript", "MUI", "Radix", "Excalidraw", "SSE"],
     highlights: [
       "Structured practice and progress tracking",
@@ -653,7 +682,7 @@ export const projects: Project[] = [
       "I designed the flows and built the app shell with Expo Router and Supabase, exploring how much trust can be carried by typography and restraint rather than heavy chrome.",
       "It is a study in making fintech feel light without making it feel unserious.",
     ],
-    role: "Product design, mobile engineering",
+    role: "Design engineering, mobile",
     stack: ["React Native", "Expo", "Expo Router", "Supabase", "TypeScript"],
     highlights: [
       "Mobile onboarding and wallet home",
@@ -692,64 +721,94 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "xplor-motion",
+    slug: "jeho-starter",
     index: "11",
-    title: "Xplor",
-    subtitle: "A brand film in motion",
-    category: "Brand & Motion",
-    year: "2025",
-    featured: true,
-    accent: "#f5f0e6",
-    cover: "/media/motion/reel-poster.png",
+    title: "Jeho Starter",
+    subtitle: "A marketplace identity & UI system",
+    category: "Design System",
+    year: "2026",
+    accent: "#7dd3a0",
+    cover: "/media/jeho/logo.png",
     summary:
-      "A motion identity and brand film for Xplor Project Solutions — built to make a practical business feel cinematic.",
+      "A marketplace starter kit — logo, interface language, and a UI system designed to make a new product feel considered from its first screen.",
     body: [
-      "Xplor Project Solutions needed a brand moment, not a brochure. I designed and produced a motion identity and film — building the frames programmatically and scoring the edit — to introduce the business with weight and momentum.",
-      "The system uses rhythm, scale, and hard cuts to turn a set of services into a narrative. It was delivered in landscape, square, and vertical cuts for web and social.",
-      "This is the same motion language that shapes this portfolio: type as image, contrast as pacing, and transitions that carry meaning.",
+      "Jeho Starter is a foundation for marketplace products: a logo, an interface language, and a component system for buying, selling, and discovering goods.",
+      "My scope was design: the mark and lockups, the type and colour system, core screens and states, and the UI/UX rules that let new pages feel like they belong.",
+      "The result is a starter that behaves like a design system rather than a skin — foundations, components, patterns, and usage notes, ready for implementation.",
     ],
-    role: "Art direction, motion design, production",
-    stack: ["Motion design", "Generative frames", "Sound design", "Video"],
+    role: "Logo design, UI/UX system, design tokens",
+    stack: ["Figma", "FigJam", "Design tokens", "UI kit", "Systems thinking"],
     highlights: [
-      "Brand film in three aspect ratios",
-      "Programmatic frame system",
-      "Original soundtrack and edit",
-      "Social-ready variants",
+      "Logo mark, lockups, and usage rules",
+      "Type, colour, spacing, and icon foundations",
+      "Core UI kit: buttons, inputs, cards, navigation",
+      "Flows for discovery, listing, and checkout",
     ],
     metrics: [
-      { value: "3", label: "aspect ratios" },
-      { value: "1", label: "brand film" },
-      { value: "Original", label: "score" },
+      { value: "1", label: "identity system" },
+      { value: "UI kit", label: "components & patterns" },
+      { value: "0→1", label: "starter foundation" },
     ],
     notes: [
       {
-        title: "Motion as identity",
-        body: "A logo is static; a brand is how it enters and leaves. The film defines those transitions so every later asset inherits the same rhythm.",
+        title: "A starter is a set of decisions",
+        body: "The value of a starter is not the screens. It is the rules that make the next hundred screens fast, consistent, and recognisably yours.",
+      },
+      {
+        title: "Design scope, stated clearly",
+        body: "I designed the logo and the UI/UX system. This case study documents the design foundation, not a claim of engineering the implementation.",
       },
     ],
-    links: [{ label: "Explore on GitHub", href: "https://github.com/iles123" }],
+    links: [],
     media: [
-      { src: "/media/motion/reel-poster.png", alt: "Xplor brand film poster", span: "wide" },
+      { src: "/media/jeho/logo.png", alt: "Jeho Starter mark", span: "normal" },
     ],
     architecture: [
-      { layer: "Concept", nodes: ["Narrative", "Storyboard", "Rhythm"] },
-      { layer: "Production", nodes: ["Frame system", "Edit", "Sound"] },
-      { layer: "Delivery", nodes: ["Landscape", "Square", "Vertical"] },
+      { layer: "Foundations", nodes: ["Logo & lockups", "Type scale", "Colour", "Spacing & grid"] },
+      { layer: "Components", nodes: ["Buttons", "Inputs", "Cards", "Navigation", "Feedback"] },
+      { layer: "Patterns", nodes: ["Discovery", "Listing", "Checkout", "Empty states"] },
+      { layer: "Governance", nodes: ["Tokens", "Usage rules", "Handoff"] },
     ],
     dataflow: [
-      "The narrative is scored to a rhythm before visuals.",
-      "Frames are generated from a shared type and colour system.",
-      "The edit is cut to the soundtrack for pacing.",
-      "Exports are derived per platform without re-authoring.",
+      "The mark and lockups establish the identity.",
+      "Foundations translate the identity into type, colour, spacing, and icons.",
+      "Components compose those foundations into reusable interface pieces.",
+      "Patterns assemble components into flows, with rules for the next screen.",
     ],
     sitemap: [
-      { group: "Film", pages: ["Landscape", "Square", "Vertical"] },
-      { group: "Assets", pages: ["Poster", "Social cuts", "Soundtrack"] },
+      { group: "Brand", pages: ["Logo", "Lockups", "Usage"] },
+      { group: "Foundations", pages: ["Colour", "Type", "Spacing", "Icons"] },
+      { group: "Components", pages: ["Buttons", "Inputs", "Cards", "Navigation"] },
+      { group: "Patterns", pages: ["Discovery", "Listing", "Checkout", "States"] },
     ],
   },
 ];
 
 export const designWorks: DesignWork[] = [
+  {
+    src: "/media/jeho/product.png",
+    title: "Jeho Starter — product UI",
+    discipline: "Design System · UI",
+    year: "2026",
+    span: "wide",
+    accent: "#7dd3a0",
+  },
+  {
+    src: "/media/jeho/about-logo.png",
+    title: "Jeho Starter — logo system",
+    discipline: "Identity · Logo",
+    year: "2026",
+    span: "normal",
+    accent: "#7dd3a0",
+  },
+  {
+    src: "/media/jeho/otp.png",
+    title: "Jeho Starter — OTP flow",
+    discipline: "Product · UI",
+    year: "2026",
+    span: "normal",
+    accent: "#7dd3a0",
+  },
   {
     src: "/media/kijoni/01.png",
     title: "Kijoni — property hero",

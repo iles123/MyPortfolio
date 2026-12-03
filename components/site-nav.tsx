@@ -10,6 +10,7 @@ import ThemeToggle from "./theme-toggle";
 
 const links = [
   { label: "Work", href: "/#work" },
+  { label: "Process", href: "/#process" },
   { label: "Design", href: "/#design" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
@@ -26,7 +27,7 @@ export default function SiteNav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50">
+      <header className="fixed inset-x-0 top-0 z-50 print:hidden">
         <div
           className={cn(
             "edge flex items-center justify-between py-4 transition-all duration-500",
@@ -87,7 +88,7 @@ export default function SiteNav() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-base/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 bg-base/95 backdrop-blur-xl md:hidden print:hidden"
           >
             <div className="flex h-full flex-col justify-center gap-2 px-8">
               {links.map((link, i) => (

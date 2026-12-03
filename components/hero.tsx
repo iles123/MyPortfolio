@@ -1,14 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 import { profile } from "@/lib/projects";
 import Marquee from "./marquee";
 
 const stats = [
-  { value: "11", label: "products shipped" },
+  { value: "11", label: "selected projects" },
   { value: "05", label: "core disciplines" },
   { value: "’26", label: "available for work" },
 ];
@@ -120,6 +120,15 @@ export default function Hero() {
               Start a project
               <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
+            <Link
+              href={profile.cv}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-muted transition hover:border-line-strong hover:text-content"
+            >
+              <FileText className="size-4" />
+              View CV
+            </Link>
           </motion.div>
         </div>
       </div>
@@ -155,7 +164,7 @@ export default function Hero() {
             slow
             items={[
               <span key="a" className="font-display text-2xl italic sm:text-3xl">
-                Product design
+                Design engineering
               </span>,
               <span key="b" className="font-display text-2xl italic sm:text-3xl">
                 Full-stack engineering

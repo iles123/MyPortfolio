@@ -1,5 +1,5 @@
 import Hero from "@/components/hero";
-import Reel from "@/components/reel";
+import Process from "@/components/process";
 import Works from "@/components/works";
 import DesignLab from "@/components/design-lab";
 import About from "@/components/about";
@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Reel />
+      <Process />
       <Works />
       <DesignLab />
       <About />

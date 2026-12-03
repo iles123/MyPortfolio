@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import type { CSSProperties } from "react";
-import { getAdjacent, getProject, projects } from "@/lib/projects";
+import { getAdjacent, getProject, profile, projects } from "@/lib/projects";
 import ArchitectureDiagram from "@/components/architecture-diagram";
 import SitemapDiagram from "@/components/sitemap-diagram";
 import Gallery from "@/components/gallery";
@@ -91,7 +91,7 @@ export default async function WorkPage({ params }: PageProps) {
             <p className="text-sm leading-relaxed text-muted">{project.role}</p>
           </div>
           <div>
-            <p className="eyebrow mb-3">Stack</p>
+            <p className="eyebrow mb-3">Tools &amp; stack</p>
             <div className="flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <span
@@ -102,22 +102,51 @@ export default async function WorkPage({ params }: PageProps) {
                 </span>
               ))}
             </div>
+            {project.category !== "Brand & Motion" ? (
+              <div className="mt-4">
+                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-faint">
+                  UI/UX tools
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {["Figma", "FigJam", "System Architecture and Thinking"].map((tool) => (
+                    <span
+                      key={tool}
+                      className="rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] text-muted"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
           <div>
             <p className="eyebrow mb-3">Links</p>
             <div className="flex flex-col gap-2">
-              {project.links.map((link) => (
+              {project.links.length > 0 ? (
+                project.links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-content"
+                  >
+                    {link.label}
+                    <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                ))
+              ) : (
                 <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(
+                    `${project.title} walkthrough`,
+                  )}`}
                   className="group inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-content"
                 >
-                  {link.label}
+                  Request a walkthrough
                   <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
-              ))}
+              )}
             </div>
           </div>
         </div>

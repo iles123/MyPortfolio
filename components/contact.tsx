@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Copy, Github, Mail, MapPin } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { profile } from "@/lib/projects";
 import { Reveal } from "./reveal";
@@ -62,7 +63,7 @@ export default function Contact() {
             </h2>
 
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted">
-              Open to product design, brand, and full-stack work. Tell me what you are building,
+              Open to design engineering, brand, and full-stack work. Tell me what you are building,
               what is in the way, and what a good outcome looks like.
             </p>
 
@@ -115,13 +116,24 @@ export default function Contact() {
               <p className="text-sm text-muted">
                 Prefer async? Send a brief and I will reply within two working days.
               </p>
-              <a
-                href={`mailto:${profile.email}?subject=Project%20brief`}
-                className="group inline-flex items-center gap-1.5 text-sm text-content"
-              >
-                Send a brief
-                <span className="transition-transform group-hover:translate-x-0.5">→</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-5">
+                <Link
+                  href={profile.cv}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-content"
+                >
+                  View CV
+                  <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                </Link>
+                <a
+                  href={`mailto:${profile.email}?subject=Project%20brief`}
+                  className="group inline-flex items-center gap-1.5 text-sm text-content"
+                >
+                  Send a brief
+                  <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                </a>
+              </div>
             </Reveal>
           </div>
         </div>

@@ -8,14 +8,14 @@ export default function About() {
     <section id="about" className="relative border-t border-line py-20 md:py-28">
       <div className="edge">
         <SectionHeading
-          index="03"
+          index="04"
           eyebrow="About"
           title={
             <>
               Designer of systems. Engineer of <span className="font-display italic text-accent">feel</span>.
             </>
           }
-          description="Based in Lagos, working wherever the product is. I take ideas from a rough brief to something people can actually use."
+          description="Software engineer by training, design engineer in practice. Based in Lagos, working wherever the product is."
         />
 
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -98,6 +98,29 @@ export default function About() {
                   >
                     {capability}
                   </span>
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal className="mt-10">
+              <p className="eyebrow mb-4">Toolkit</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {profile.toolkit.map((group) => (
+                  <div key={group.group} className="rounded-xl border border-line bg-surface p-4">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-faint">
+                      {group.group}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {group.items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-md border border-line bg-base/60 px-2 py-1 text-[11px] text-muted"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </Reveal>

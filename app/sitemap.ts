@@ -13,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${siteUrl}/cv`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
     ...projects.map((project) => ({
       url: `${siteUrl}/work/${project.slug}`,
       lastModified: now,

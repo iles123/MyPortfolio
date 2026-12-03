@@ -1,49 +1,30 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
 
-function applyTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem("theme", theme);
-}
-
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const current = (document.documentElement.dataset.theme as Theme) || "dark";
-    setTheme(current);
-    setMounted(true);
-  }, []);
-
   function toggle() {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    applyTheme(next);
+    const root = document.documentElement;
+    const next: Theme = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* storage may be unavailable */
+    }
   }
 
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      aria-label="Toggle light and dark mode"
       className="group relative grid size-10 place-items-center rounded-full border border-line bg-surface/60 text-content backdrop-blur transition hover:border-line-strong hover:bg-elevated"
     >
-      <span className="relative size-4">
-        {mounted ? (
-          theme === "dark" ? (
-            <Sun className="size-4 transition-transform duration-500 group-hover:rotate-45" />
-          ) : (
-            <Moon className="size-4 transition-transform duration-500 group-hover:-rotate-12" />
-          )
-        ) : (
-          <span className="block size-4" />
-        )}
-      </span>
+      <Sun className="hidden size-4 transition-transform duration-500 group-hover:rotate-45 dark:block" />
+      <Moon className="size-4 transition-transform duration-500 group-hover:-rotate-12 dark:hidden" />
     </button>
   );
 }

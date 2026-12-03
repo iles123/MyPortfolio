@@ -51,7 +51,7 @@ export default function DesignLab() {
     <section id="design" className="relative py-20 md:py-28">
       <div className="edge">
         <SectionHeading
-          index="02"
+          index="03"
           eyebrow="Design lab"
           title={
             <>
@@ -74,7 +74,7 @@ export default function DesignLab() {
 
         <div className="columns-2 gap-4 md:columns-3 [&>*]:mb-4">
           {designWorks.map((work, index) => (
-            <Reveal key={work.src + work.title} delay={(index % 3) * 0.05}>
+            <Reveal key={work.src + work.title} delay={(index % 3) * 0.05} className="break-inside-avoid">
               <button
                 type="button"
                 onClick={() => setSelected(index)}

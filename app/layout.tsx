@@ -11,7 +11,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tamilore.vercel.app
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.shortName} — Product Designer & Full-Stack Engineer`,
+    default: `${profile.shortName} — Design Engineer`,
     template: `%s — ${profile.shortName}`,
   },
   description: profile.tagline,
@@ -19,8 +19,9 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: profile.github }],
   creator: profile.name,
   keywords: [
-    "product designer",
-    "full-stack engineer",
+    "design engineer",
+    "software engineer",
+    "full-stack developer",
     "Lagos",
     "Next.js",
     "React",
@@ -34,15 +35,15 @@ export const metadata: Metadata = {
     locale: "en_NG",
     url: siteUrl,
     siteName: `${profile.shortName} — Portfolio`,
-    title: `${profile.shortName} — Product Designer & Full-Stack Engineer`,
+    title: `${profile.shortName} — Design Engineer`,
     description: profile.tagline,
-    images: [{ url: "/media/motion/reel-poster.png", alt: `${profile.name} — portfolio` }],
+    images: [{ url: "/media/jeho/product.png", alt: `${profile.name} — portfolio` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.shortName} — Product Designer & Full-Stack Engineer`,
+    title: `${profile.shortName} — Design Engineer`,
     description: profile.tagline,
-    images: ["/media/motion/reel-poster.png"],
+    images: ["/media/jeho/product.png"],
   },
   icons: {
     icon: "/icon.svg",

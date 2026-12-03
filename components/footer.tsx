@@ -4,14 +4,17 @@ import { profile } from "@/lib/projects";
 
 const nav = [
   { label: "Work", href: "/#work" },
+  { label: "Process", href: "/#process" },
   { label: "Design", href: "/#design" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
+  { label: "CV", href: profile.cv, external: true },
+  { label: "Web CV", href: profile.cvPage },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="relative z-10 border-t border-line print:hidden">
       <div className="edge py-10">
         <div className="flex flex-col gap-8">
           <div className="flex flex-wrap items-start justify-between gap-8">
@@ -26,7 +29,7 @@ export default function Footer() {
                 </span>
               </Link>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-                Product design and full-stack engineering from {profile.location}.
+                Design engineering and full-stack development from {profile.location}.
               </p>
             </div>
 
@@ -35,6 +38,8 @@ export default function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noreferrer" : undefined}
                   className="text-sm text-muted transition hover:text-content"
                 >
                   {item.label}
