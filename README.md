@@ -26,8 +26,8 @@ Open <http://localhost:3000>.
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the dev server |
-| `npm run build` | Production build (type-checks + prerenders) |
-| `npm run start` | Serve the production build |
+| `npm run build` | Static export to `out/` (type-checks + prerenders) |
+| `npm run start` | Not used with static export; preview `out/` with a static server |
 | `npm run lint` | Run ESLint (flat config) |
 
 ## Structure
@@ -95,19 +95,28 @@ To update the CV, replace that file (keep the filename) or change `profile.cv` i
 
 System architecture and sitemap diagrams are intentionally **abstracted** to layer level. Internal business logic, scoring, and partner integrations are omitted. Keep them that way when editing case studies.
 
-## Deploy (Vercel)
+## Deploy (Render static site)
+
+The build uses `output: "export"` and writes the site to `out/`.
 
 1. Push this folder to a Git repository.
-2. Import it at <https://vercel.com/new> (framework preset: Next.js — no extra config needed).
-3. Set `NEXT_PUBLIC_SITE_URL` to the production URL (also used by metadata, `sitemap.xml`, and `robots.txt`).
-4. Deploy, then optionally attach a custom domain in **Project → Settings → Domains**.
+2. Render Dashboard → **New +** → **Static Site**.
+3. Connect the repo, select the production branch (usually `main`), and choose **Frankfurt** for the closest region to Lagos.
+4. Build command: `npm ci && npm run build`
+5. Publish directory: `out`
+6. Set environment variables:
+   - `NEXT_PUBLIC_SITE_URL` — the Render URL or custom domain, e.g. `https://tamilore-portfolio.onrender.com`
+   - `NODE_VERSION` — `22`
+7. Create the static site, then test `/`, `/cv/`, the CV PDF, a case study, `/sitemap.xml`, and `/robots.txt`.
+8. Add a custom domain under **Settings → Custom Domains**, then update `NEXT_PUBLIC_SITE_URL` and redeploy.
 
-Or from the CLI:
+`NEXT_PUBLIC_SITE_URL` is baked in at build time, so changing it requires a new deploy.
 
-```bash
-npx vercel
-npx vercel --prod
-```
+### Vercel (alternative)
+
+1. Import the repo at <https://vercel.com/new>.
+2. Set `NEXT_PUBLIC_SITE_URL` to the production URL.
+3. Deploy; Vercel serves the static export automatically.
 
 ## Notes
 
